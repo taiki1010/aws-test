@@ -8,6 +8,9 @@ Parameters:
   KeyName:
     Type: AWS::EC2::KeyPair::KeyName
 
+  myIpAddress:
+    Type: String
+
   VpcCidr:
     Type: String
     Default: 10.0.0.0/16
@@ -75,7 +78,7 @@ Resources:
         - IpProtocol: tcp
           FromPort: 22
           ToPort: 22
-          CidrIp: 0.0.0.0/0
+          CidrIp: !Ref myIpAddress
         - IpProtocol: tcp
           FromPort: 80
           ToPort: 80
@@ -113,15 +116,14 @@ Resources:
       DestinationCidrBlock: "0.0.0.0/0"
       GatewayId: !Ref InternetGateway
 
-  PublicSubnetRouteTableAssociation:
+  PublicSubnetRouteTableAssociation1:
     Type: AWS::EC2::SubnetRouteTableAssociation
     Properties:
       SubnetId: !Ref PublicSubnet1
       RouteTableId: !Ref PublicRouteTable
 
-  PublicSubnetRouteTableAssocation:
+  PublicSubnetRouteTableAssociation2:
     Type: AWS::EC2::SubnetRouteTableAssociation
     Properties:
       SubnetId: !Ref PublicSubnet2
       RouteTableId: !Ref PublicRouteTable
-      
